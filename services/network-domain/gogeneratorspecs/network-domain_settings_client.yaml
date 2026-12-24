@@ -1,0 +1,5 @@
+package: client
+output: client/network-domain-client.gen.go
+generate:
+  client: true
+  models: true

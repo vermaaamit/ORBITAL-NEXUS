@@ -1,0 +1,4 @@
+package: api
+output: api/network-domain-types.gen.go
+generate:
+  models: true

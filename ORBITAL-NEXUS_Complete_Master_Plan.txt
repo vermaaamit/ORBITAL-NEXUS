@@ -1,0 +1,880 @@
+
+
+AI-Native Multi-Domain Telecom Network Intelligence & Operations Platform | 4G, 5G NR, 5G Core, O-RAN, SMO, RIC, RF, NTN, AI-driven RCA, Digital Twin and Autonomous Network Optimization.
+ORBITAL-NEXUS COMPLETE MASTER PLAN Version 1.0 | Planning baseline:
+December 2026 Status: Proposed architecture and development roadmap
+
+====================================================================== 1.
+EXECUTIVE SUMMARY
+======================================================================
+
+ORBITAL-NEXUS is an AI-native, multi-domain telecom network intelligence
+and operations platform. It collects and normalizes network information,
+maintains inventory and topology, monitors KPIs and alarms, detects
+anomalies, predicts degradation, identifies probable root causes,
+evaluates recovery options, requests authorization, coordinates approved
+actions through appropriate controllers, and verifies outcomes.
+
+Initial focus: - 5G NR and RAN - RF and radio performance intelligence -
+5G Core integration - O-RAN integration - SMO, Non-RT RIC and Near-RT
+RIC integration - Inventory, topology, KPI, alarms, health and service
+impact - AI anomaly detection, prediction and RCA - Digital Twin and
+HACR recovery recommendations - Approval-governed network operations
+
+Future expansion: - 4G LTE and EPC - IMS, VoLTE and VoNR - IP, optical
+and microwave transport - Cloud, Kubernetes, CNF, VNF and edge - Wi-Fi
+and IoT - NTN, LEO/MEO/GEO satellite, HAPS and UAV - 6G research
+capabilities such as ISAC and advanced positioning
+
+ORBITAL-NEXUS is the intelligence and operations layer. It should
+integrate with existing network functions, SMO and RIC implementations
+where practical. It should not duplicate every telecom network function.
+Separate ORBITAL-SMO or RIC products may be developed when justified.
+
+This is a proposed plan, not a claim that the platform is already
+implemented, O-RAN compliant, production-ready or commercially
+validated.
+
+======================================================================
+2. PRODUCT VISION AND PRINCIPLES
+======================================================================
+
+Vision: Build a modular, secure, vendor-aware telecom intelligence
+ecosystem that helps engineers understand what is happening, why it is
+happening, what may happen next, and which safe corrective action should
+be considered.
+
+Objectives: 1. Collect data from supported telecom and infrastructure
+systems. 2. Normalize vendor- and technology-specific data. 3. Maintain
+network inventory and topology. 4. Correlate topology, KPIs, alarms,
+incidents and service impact. 5. Calculate health and SLA indicators. 6.
+Detect anomalies and predict degradation. 7. Rank probable root causes
+with evidence. 8. Evaluate recovery options. 9. Recommend cross-domain
+actions through HACR. 10. Enforce identity, policy, approval and
+authorization. 11. Execute permitted actions through the appropriate
+controller. 12. Verify outcomes using fresh telemetry and operational
+evidence. 13. Explain results through dashboards and an AI Telecom
+Copilot.
+
+Principles: - Intelligence first. - Modular architecture and clear
+service ownership. - Contract-first APIs. - Vendor-neutral canonical
+models with vendor-specific adapters. - Human approval for
+network-changing actions in the initial product. - Evidence-based AI;
+distinguish probable from confirmed. - No direct database access across
+service boundaries. - Secure-by-default communication and credential
+handling. - Simulated data must be labelled and distinguishable from
+live data. - Complete one useful vertical workflow before expanding
+every domain.
+
+======================================================================
+3. SCOPE AND TECHNOLOGY DOMAINS
+======================================================================
+
+INITIAL RELEASE
+
+A. 5G NR / RAN - gNB, CU, DU, RU, cells, sectors and carriers - Radio
+configuration metadata - Supported radio KPIs and alarms - Cell, site
+and cluster health - Mobility and handover indicators where available -
+Capacity and congestion indicators - Vendor-specific adapters
+
+B. RF INTELLIGENCE - RSRP, RSRQ, SINR, CQI and related measurements
+where available - PRB utilization, throughput and capacity -
+Interference and coverage indicators where source data supports them -
+RF trends and anomaly detection - Coverage and capacity analysis -
+Propagation modelling as a later specialist capability
+
+C. 5G CORE - AMF, SMF, UPF, AUSF, UDM, UDR, PCF, NRF, NSSF and other
+supported NFs - SBI and management/observability integrations -
+Registration, session, signaling and user-plane health - Slice, QoS and
+service-impact information where exposed - Integration through supported
+APIs, telemetry and OAM interfaces
+
+D. O-RAN - SMO integration - Non-RT RIC and rApp integration - Near-RT
+RIC and xApp integration - A1, O1 and E2 only where the connected
+implementation supports them - Interface capability discovery and
+version tracking - Vendor and implementation compatibility records
+
+E. COMMON INTELLIGENCE - Connection Manager - Inventory and topology -
+Telemetry and KPI ingestion - Alarm and incident management - Health and
+SLA - AI anomaly detection and prediction - RCA - Digital Twin and
+HACR - Intent, policy and approval - Action orchestration and
+verification - Audit, dashboards and Copilot
+
+PLANNED EXPANSION - 4G LTE and EPC: eNodeB, MME, SGW, PGW, HSS - IMS:
+SIP, VoLTE, VoNR and service quality - Transport: IP, MPLS, Segment
+Routing, Ethernet, optical and microwave - Timing: PTP, SyncE and GNSS -
+Cloud and edge: Kubernetes, CNFs, VNFs, compute and storage - Wi-Fi and
+access convergence - IoT: NB-IoT, LTE-M and other supported
+technologies - NTN: satellite, gateway, orbit/visibility, Doppler, delay
+and link status - HAPS and UAV connectivity - 6G research: AI-native
+networking, ISAC, THz and positioning - Energy and sustainability
+intelligence - Security and trust intelligence
+
+Scope rule: The first release should complete one end-to-end 5G/O-RAN
+intelligence workflow. Each later domain needs a defined use case, data
+source, canonical model, adapter, service owner and value proposition.
+
+======================================================================
+4. PROJECT ECOSYSTEM
+======================================================================
+
+ORBITAL-NEXUS - Integration and normalization - Inventory and topology -
+KPI, alarms, incidents and health - AI, prediction and RCA - Knowledge
+Graph and Digital Twin - HACR, intent and policy - Approval, action
+orchestration and verification - Copilot, dashboards, audit and
+governance
+
+ORBITAL-SMO (separate planned project) - Network management framework -
+Network-function and element lifecycle - Configuration and management
+workflows - O1 and vendor management integrations - Inventory
+synchronization - Orchestration capabilities where requirements justify
+them
+
+Non-RT RIC - Longer-timescale RAN optimization - rApp lifecycle and
+integration - Policy and A1 capabilities - Model/enrichment workflows
+where supported
+
+Near-RT RIC - Near-real-time RAN control and xApp execution -
+E2-connected RAN information and control - Time-sensitive RAN control
+loops
+
+Other adapters: - 5G Core - RAN/RF vendors - Transport -
+Cloud/Kubernetes - NTN/satellite providers - Wi-Fi and IoT
+
+These are logical product boundaries. They do not all need separate
+repositories on day one. Integrate compatible existing SMO/RIC
+implementations first where practical. Develop native components
+incrementally when there is a clear product or research reason.
+
+Important: Ordinary ORBITAL-NEXUS backend services are not a substitute
+for a Near-RT RIC. Time-critical control belongs in an appropriate
+Near-RT environment. ORBITAL-NEXUS coordinates through supported
+controllers and interfaces.
+
+======================================================================
+5. HIGH-LEVEL ARCHITECTURE
+======================================================================
+
+LAYER 1 - NETWORK AND INFRASTRUCTURE - 4G/5G RAN and RF - 5G Core and
+EPC - IMS - Transport and timing - Cloud, edge, CNFs and VNFs - Wi-Fi
+and IoT - NTN, satellite, HAPS and UAV
+
+LAYER 2 - EXTERNAL MANAGEMENT AND CONTROL - OSS/BSS and inventory
+systems - SMO - Non-RT RIC - Near-RT RIC - Vendor element managers -
+Network controllers and orchestrators
+
+LAYER 3 - ORBITAL INTEGRATION - Connection Manager - Protocol adapters
+and API clients - Authentication and certificate handling - Capability
+discovery - Validation and normalization - Event publishing - Rate
+limits, retries and error handling
+
+LAYER 4 - DOMAIN SERVICES - Identity and access - Inventory and
+topology - Telemetry and KPI - Alarm and incident - Health and SLA -
+Configuration/change records - Audit and notification
+
+LAYER 5 - INTELLIGENCE - Feature processing - Anomaly detection and
+prediction - Model registry and governance - RCA - Knowledge Graph -
+Digital Twin - HACR - Intent and policy engine
+
+LAYER 6 - OPERATIONS AND EXPERIENCE - Approval workflow - Action
+orchestrator - Controller adapters - Verification and rollback
+coordination - AI Telecom Copilot - Angular dashboards and reports
+
+CROSS-CUTTING: TLS/mTLS, RBAC, resource authorization, observability,
+API/event versioning, audit, resilience, data provenance, backup and
+recovery.
+
+======================================================================
+6. TOPOLOGY SOURCES AND FLOW
+======================================================================
+
+Topology does not come from one universal source. Possible sources: -
+OSS or operator inventory - SMO and O1 management interfaces - Vendor
+element managers and APIs - Network discovery systems - NETCONF/YANG -
+gNMI - SNMP - Controller and orchestration APIs - Cloud/Kubernetes
+APIs - RIC and RAN management sources - Approved manual registration or
+files - A topology simulator during development
+
+Sources expose different capabilities. Some expose inventory, some
+configuration, relationships or telemetry. Discovery must be based on
+actual source capabilities.
+
+Topology ingestion: 1. Administrator registers a source. 2. Connection
+Manager validates endpoint and credentials. 3. Adapter authenticates and
+discovers supported capabilities. 4. Adapter retrieves permitted
+inventory and relationships. 5. Data is validated and mapped to
+canonical models. 6. Topology service resolves identifiers and
+relationships. 7. Changes are versioned and stored. 8. Incomplete or
+conflicting relationships are flagged. 9. Downstream services receive
+topology-change events. 10. Provenance records identify source, time and
+confidence.
+
+Canonical entities may include: - Operator, region, market and site -
+gNB/eNB, CU, DU, RU and cell - Antenna, sector, carrier and frequency
+layer - Router, switch, interface, fiber, microwave and optical link -
+AMF, SMF, UPF and other core network functions - Network slice, service,
+QoS flow and service group - Cloud cluster, node, pod, CNF and VNF -
+Satellite, gateway, beam, service area and NTN link
+
+Relationships may include CONTAINS, CONNECTS_TO, HOSTED_ON, DEPENDS_ON,
+SERVES, NEIGHBOR_OF, MANAGED_BY and CONTROLLED_BY.
+
+Relationships should include source and validity/provenance information
+where possible. Do not invent a relationship because names look similar.
+
+======================================================================
+7. CONNECTION MANAGER AND SECURITY
+======================================================================
+
+Connection Manager: - Register external platforms - Configure endpoint,
+port and protocol - Configure authentication profiles - Reference
+secrets securely - Configure TLS and client certificates - Validate
+server identity and certificate chain - Discover APIs and interface
+capabilities - Record connection health and last successful
+communication - Retry transient failures with bounded backoff - Support
+credential/certificate rotation - Disable or revoke connections - Audit
+administrative changes
+
+Possible protocols: - HTTPS/REST - gRPC - NETCONF over supported secure
+transport - SNMPv3 - gNMI over TLS - O1, A1 and E2 through compatible
+O-RAN implementations - Vendor APIs - Kubernetes APIs - Supported 5G
+Core management and SBI integrations
+
+IP, port, username and password are not sufficient for every connection.
+Authentication may require OAuth2, tokens, certificates, SSH keys, mTLS
+or vendor-specific mechanisms.
+
+Security: - Never store passwords in plain text. - Use a secrets manager
+or encrypted secret store. - Use TLS externally and mTLS internally
+where appropriate. - Validate certificate names and trust chains. -
+Apply least privilege to service accounts. - Use RBAC and resource-level
+authorization. - Protect administrative endpoints and rate-limit
+sensitive APIs. - Audit security and configuration events. - Never
+commit private keys or secrets to Git or container images.
+
+======================================================================
+8. TECHNOLOGY STACK AND DATA OWNERSHIP
+======================================================================
+
+Backend: Go AI/ML workloads: Python where it provides a clear advantage
+Frontend: Angular and TypeScript API contracts: OpenAPI 3.0 YAML Go code
+generation: oapi-codegen Internal RPC: gRPC/Protobuf where appropriate
+Asynchronous events: Kafka where appropriate Live UI updates: WebSocket
+or server-sent updates where appropriate
+
+Data stores: - PostgreSQL: relational and transactional domain data -
+InfluxDB: high-volume time-series measurements - Redis: cache, ephemeral
+state and coordination - Kafka: event transport, not authoritative
+database - Knowledge Graph: initially PostgreSQL relationships; use a
+graph database only if requirements justify it
+
+Ownership: - Each service owns its schema and data access. - Other
+services use APIs or events, not direct table access. - One PostgreSQL
+cluster may host separate service schemas initially. - Do not deploy a
+separate database server per microservice. - Do not add MongoDB or
+MariaDB without a concrete requirement.
+
+Event design: - Include event ID, type, version, timestamp, source and
+correlation ID. - Support idempotent consumers. - Handle duplicates and
+out-of-order events. - Define retries, dead-letter handling, retention
+and replay. - Do not place secrets or unnecessary personal data in
+events.
+
+======================================================================
+9. PROPOSED DOMAIN SERVICES
+======================================================================
+
+PLATFORM 1. API Gateway - routing, rate limits and request metadata. 2.
+Identity and Access - users, roles, permissions and sessions. 3.
+Connection Manager - external connection lifecycle. 4. Configuration -
+platform settings and feature flags. 5. Notification - configured user
+notifications. 6. Audit - administrative and operational records. 7.
+Observability - metrics, logs and traces.
+
+NETWORK DOMAIN 8. Inventory - network elements, vendor, model and
+lifecycle. 9. Topology - nodes, links, relationships and dependencies.
+10. Telemetry Ingestion - receive, validate and route measurements. 11.
+KPI - KPI definitions, normalization and aggregation. 12. Alarm - alarm
+normalization, deduplication and correlation. 13. Incident - incident
+lifecycle, assignment and evidence. 14. Health/SLA - health indicators
+and service impact.
+
+INTELLIGENCE 15. Feature Processing - prepare analytics/ML features. 16.
+Anomaly Detection - identify unusual patterns. 17. Prediction - forecast
+traffic, capacity, degradation and risk. 18. Model Governance -
+versions, deployment, drift and performance. 19. RCA - rank probable
+causes using evidence. 20. Knowledge Graph - cross-domain
+entity/dependency reasoning. 21. Digital Twin - virtual state and
+scenario evaluation. 22. HACR - generate, constrain and rank recovery
+actions. 23. Intent/Policy - objectives, constraints and permitted
+actions.
+
+OPERATIONS 24. Approval - approval, expiry and decision records. 25.
+Action Orchestrator - coordinate authorized controller actions. 26.
+Verification - evaluate post-action state and KPIs. 27. Copilot -
+governed natural-language access and explanations. 28. Reporting -
+operational and management reports.
+
+These are logical boundaries, not a mandate to create 28 independent
+deployments immediately. Group tightly related responsibilities where
+appropriate and split when independent deployment, scaling, security or
+ownership justifies it.
+
+======================================================================
+10. COMPLETE OPERATIONAL WORKFLOW
+======================================================================
+
+Example: 5G cell degradation and controlled recovery.
+
+1.  A supported network source produces KPI measurements or alarms.
+2.  RAN, SMO, RIC or vendor adapter receives permitted information.
+3.  Integration authenticates, validates and normalizes data.
+4.  Telemetry is published to the event platform.
+5.  KPI service calculates or stores indicators.
+6.  Alarm service detects, normalizes or correlates alarms.
+7.  Inventory/topology identify cell, site and dependencies.
+8.  Health service calculates cell/site/service health.
+9.  AI detects anomaly and estimates degradation risk.
+10. RCA correlates KPI, alarm, topology and historical evidence.
+11. RCA returns ranked probable causes and confidence.
+12. Digital Twin evaluates candidate scenarios where valid models exist.
+13. HACR evaluates feasibility, constraints, risk and expected benefit.
+14. Intent/Policy checks operator policies and restrictions.
+15. Approval service requests authorized engineer approval.
+16. Action Orchestrator checks identity, permissions and preconditions.
+17. Appropriate controller is selected:
+    -   Near-RT RIC for supported near-real-time RAN control.
+    -   SMO/management controller for supported management actions.
+    -   Core or transport controller for its own domain.
+18. Action is sent through a domain-specific adapter.
+19. Execution status is collected.
+20. Verification evaluates fresh telemetry and operational state.
+21. Incident becomes recovered, partially recovered or unresolved.
+22. Failure is escalated or an approved rollback is coordinated where
+    the controller and action support it.
+23. Recommendations, approvals, commands and outcomes are audited.
+
+Handle unavailable controllers, stale topology, missing telemetry,
+conflicting policies, expired approvals, failed commands, partial
+execution and inconclusive verification.
+
+======================================================================
+11. AI, RCA, DIGITAL TWIN AND HACR
+======================================================================
+
+AI intelligence: - Anomaly detection - Time-series forecasting -
+Congestion and capacity prediction - Degradation risk - Energy
+optimization - Mobility and handover analysis - Service/SLA risk -
+Confidence, evidence and drift monitoring
+
+AI must not invent missing measurements or topology. Results should
+identify input data, time window, model/version and confidence.
+
+RCA inputs: - KPI trends - Alarms and incidents - Topology and
+dependencies - Configuration/change history - Historical incidents -
+Service impact
+
+RCA outputs: - Ranked probable causes - Supporting and contradictory
+evidence - Affected elements and services - Confidence/uncertainty -
+Missing information
+
+A probable cause must not be described as confirmed without evidence.
+
+Digital Twin: - Maintain a virtual representation of relevant network
+state. - Track topology and state versions. - Evaluate candidate
+scenarios. - Compare expected outcomes and constraints. - Record
+assumptions and model limitations.
+
+A visualization or static topology graph alone is not a validated
+Digital Twin. Twin quality depends on data and model fidelity.
+
+HACR: - Generate candidate recovery actions. - Consider time horizon and
+degradation. - Evaluate cross-domain dependencies. - Apply policy,
+safety and operational constraints. - Estimate risk, cost, benefit and
+uncertainty. - Rank recommendations and explain them.
+
+HACR recommends; it does not bypass approval or controller authority.
+
+======================================================================
+12. O-RAN, SMO AND CONTROL INTEGRATION RULES
+======================================================================
+
+-   O1 supports management functions exposed by the implementation.
+-   A1 connects supported Non-RT RIC and Near-RT RIC capabilities.
+-   E2 connects Near-RT RIC with supported E2 nodes for near-RT
+    information and control.
+-   Open fronthaul and other interfaces are included only when
+    supported.
+-   Vendor implementations differ in features and versions.
+
+ORBITAL-NEXUS must not send arbitrary commands directly to a gNB or RU.
+It should use the appropriate controller and supported interface.
+
+Near-RT timing requirements belong in a suitable Near-RT RIC
+environment, not in an assumption that ordinary backend services
+guarantee millisecond control.
+
+Integration sequence: 1. Define adapter interfaces and canonical models.
+2. Integrate one compatible external implementation. 3. Record
+capability and version information. 4. Implement read-only collection
+first. 5. Add recommendation workflows. 6. Add approved control only
+after interface and safety validation. 7. Add vendors through separate
+adapters.
+
+======================================================================
+13. DEVELOPMENT ROADMAP
+======================================================================
+
+PHASE 0 - PRODUCT AND ARCHITECTURE FOUNDATION - Confirm scope and first
+vertical use case. - Confirm logical service boundaries. - Define
+coding/API conventions and service ownership. - Confirm repository
+strategy and architecture decisions. - Incorporate the owner’s original
+Go directory structure when supplied. Deliverable: approved architecture
+baseline.
+
+PHASE 1 - REPOSITORY AND COMMON FOUNDATION - Create repository and
+README. - Establish Go module and coding conventions. - Configuration
+loading and validation. - Structured logging and correlation IDs. -
+Common error/response conventions. - Graceful shutdown and health
+endpoints. - OpenAPI 3.0 and oapi-codegen workflow. - Separate generated
+and handwritten code. Deliverable: repeatable service foundation.
+
+PHASE 2 - PLATFORM INFRASTRUCTURE - API Gateway. - PostgreSQL and
+migration conventions. - Redis. - Kafka where event-driven communication
+is needed. - InfluxDB for time series. - Observability. - TLS/mTLS and
+certificate strategy. - Container build conventions. Deliverable:
+platform foundation.
+
+PHASE 3 - IDENTITY AND SECURITY - Users, roles and permissions. -
+Authentication and token lifecycle. - Argon2id or an appropriate modern
+password hashing algorithm. - RBAC and resource authorization. - Service
+identity and mTLS. - Secrets management and audit. - Rate limiting and
+session revocation. Deliverable: secured access.
+
+PHASE 4 - CONNECTION MANAGER - External system registration. -
+Endpoint/protocol and authentication profiles. - Certificate validation
+and secret references. - Capability discovery. - Connection health,
+retries and failure states. Deliverable: external connection framework.
+
+PHASE 5 - INVENTORY - Canonical network element models. - Registration,
+update and lifecycle. - Vendor, model and software metadata. - Site,
+gNB, CU, DU, RU, cell and core entities. - Provenance and
+synchronization metadata. Deliverable: inventory service.
+
+PHASE 6 - TOPOLOGY - Node, link and relationship models. - Ingest
+topology from registered sources. - Normalize identifiers and
+relationships. - Version topology changes. - Flag incomplete/conflicting
+data. - Topology query and dependency APIs. Deliverable: topology and
+dependency model.
+
+PHASE 7 - TELEMETRY AND KPI - Telemetry contracts and adapters. -
+Normalize units and timestamps. - Data quality and freshness. - KPI
+catalogue and calculations. - Time-series storage and aggregation.
+Deliverable: KPI foundation.
+
+PHASE 8 - ALARMS, INCIDENTS AND HEALTH - Alarm normalization,
+deduplication and correlation. - Incident lifecycle and evidence. -
+Cell/site/service health. - SLA and service impact. Deliverable:
+operational monitoring.
+
+PHASE 9 - AI INTELLIGENCE - Feature processing. - Anomaly detection and
+forecasting. - Model metadata and version management. - Confidence,
+evidence and data quality. - Model monitoring and fallback. Deliverable:
+initial intelligence.
+
+PHASE 10 - RCA - Correlate KPI, alarm and topology. - Include change
+history and past incidents. - Rank probable causes with evidence and
+uncertainty. Deliverable: evidence-based RCA.
+
+PHASE 11 - DIGITAL TWIN - Virtual network state model. - Synchronize
+topology and selected telemetry. - Version state and assumptions. -
+Scenario evaluation and comparison. Deliverable: initial Digital Twin
+capability.
+
+PHASE 12 - HACR - Action catalogue. - Constraints and feasibility
+rules. - Risk and impact calculation. - Recovery candidate ranking. -
+Time horizon, uncertainty and explanations. Deliverable: recovery
+recommendation engine.
+
+PHASE 13 - INTENT, POLICY AND APPROVAL - Operator intents and measurable
+constraints. - Policy conflict detection. - Approval workflow, expiry
+and roles. - Server-side authorization and audit. Deliverable: governed
+decision workflow.
+
+PHASE 14 - ACTION ORCHESTRATION AND VERIFICATION - Controller adapter
+contracts. - Read-only and dry-run modes. - Preconditions and
+idempotency. - Execution tracking and timeouts. - Supported rollback
+coordination. - Post-action KPI/state verification. Deliverable:
+controlled operational loop.
+
+PHASE 15 - AI TELECOM COPILOT - Natural-language query interface. -
+Authorized network and incident queries. - Explain KPI, RCA and
+predictions. - Show evidence and source records. - Enforce permissions
+and approval boundaries. Deliverable: governed telecom assistant.
+
+PHASE 16 - O-RAN AND SMO INTEGRATION - Integrate one compatible SMO or
+management source. - Integrate Non-RT RIC capabilities. - Integrate
+Near-RT RIC capabilities. - Implement supported O1/A1/E2 adapters. -
+Track interface versions and capabilities. Deliverable: validated O-RAN
+integration path.
+
+PHASE 17 - 5G CORE AND RF EXPANSION - Integrate supported 5G Core
+management and telemetry. - Add core network function models. - Add
+session/service health indicators. - Expand RF KPI and radio
+intelligence. - Correlate RAN, RF and core impact. Deliverable: broader
+5G intelligence.
+
+PHASE 18 - TRANSPORT, CLOUD AND LTE - Transport and timing
+integrations. - Kubernetes and cloud telemetry. - CNF/VNF lifecycle
+visibility. - LTE/EPC models and adapters. - Cross-domain dependencies.
+Deliverable: multi-domain expansion.
+
+PHASE 19 - NTN AND FUTURE DOMAINS - Satellite, gateway, beam and link
+models. - Provider or simulator integrations. - Orbit/visibility,
+Doppler and delay where data supports them. - HAPS/UAV models. -
+Extensible 6G research interfaces. Deliverable: NTN-ready architecture
+and selected integrations.
+
+PHASE 20 - FRONTEND - Angular application shell and authentication. -
+Inventory and topology. - KPI, alarm and incident dashboards. - Health,
+SLA, AI and RCA. - Digital Twin, HACR and approvals. - Connection
+Manager, Copilot and audit. Deliverable: operator experience.
+
+PHASE 21 - FORMAL TESTING Formal test implementation is scheduled after
+application code is complete, as requested. Add _test.go files and
+formal unit, API, contract, integration, security, resilience,
+performance, UI and E2E tests. Basic compilation, service startup and
+debugging still happen during development; deferring test suites does
+not mean ignoring errors.
+
+PHASE 22 - DEPLOYMENT AND PRODUCTION READINESS - Docker/Compose
+development environment. - Kubernetes and Helm. - Ingress, certificates
+and secrets. - CI/CD, static analysis and code quality. -
+Dependency/container scanning. - Database migrations, backup and
+recovery. - Observability, alerting and runbooks. - Rolling deployment
+and rollback. Deliverable: production-like deployment package.
+
+Frontend work may proceed incrementally once API contracts stabilize.
+The phase numbers are a planning sequence, not a requirement to delay
+all UI development until the backend is complete.
+
+======================================================================
+14. EXACT GO MODULE FOLDER STRUCTURE AND CODE GENERATION
+======================================================================
+
+The following is the owner's required standard folder structure. Use
+this structure for each ORBITAL-NEXUS Go module. Do not replace it with
+a different layout or invent alternative directory names.
+
+<module_name>/
+|-- api/                         Server generated code
+|-- build/                       Build-related files
+|-- client/                      Client generated code
+|-- cmd/
+|   `-- <module_name>-server/
+|       `-- main.go              Module server entry point
+|-- dto/                          Client connection code, including
+|                                 host/port and connection details for
+|                                 other modules (credentials/secrets
+|                                 must be referenced securely)
+|-- entities/                     DB and response structures
+|-- gogeneratorspecs/             Code-generation configurations
+|-- handlers/                     Handler functions, validation and
+|                                 authentication/authorization checks
+|-- services/                     Main business logic
+|-- spec/                         Server and client Swagger/OpenAPI files
+|-- store/                        Database interaction functions
+`-- utils/                        Utility functions
+
+SWAGGER / OPENAPI FILES
+
+Place both API specifications inside spec/:
+
+- spec/<module_name>_server.yaml
+- spec/<module_name>_client.yaml
+
+CODE GENERATION CONFIGURATION FILES
+
+Create exactly these three configuration files inside
+gogeneratorspecs/:
+
+- gogeneratorspecs/<module_name>_settings_server.yaml
+- gogeneratorspecs/<module_name>_settings_type.yaml
+- gogeneratorspecs/<module_name>_settings_client.yaml
+
+A. <module_name>_settings_server.yaml
+
+Expected output:
+- api/<module_name>-server.gen.go
+- package: api
+- generate: echo-server, strict-server, embedded-spec
+
+Example configuration:
+
+output: api/<module_name>-server.gen.go
+package: api
+generate:
+  echo-server: true
+  strict-server: true
+  embedded-spec: true
+
+B. <module_name>_settings_type.yaml
+
+Expected output:
+- api/<module_name>-types.gen.go
+- package: api
+- generate: models
+
+Example configuration:
+
+output: api/<module_name>-types.gen.go
+package: api
+generate:
+  models: true
+
+C. <module_name>_settings_client.yaml
+
+Expected output:
+- client/<module_name>-client.gen.go
+- package: client
+- generate: client and models
+
+Example configuration:
+
+output: client/<module_name>-client.gen.go
+package: client
+generate:
+  client: true
+  models: true
+
+CODE GENERATION FLOW
+
+1. Maintain the server contract in spec/<module_name>_server.yaml.
+2. Maintain the client contract in spec/<module_name>_client.yaml.
+3. Keep the three generator configurations in gogeneratorspecs/.
+4. Run the agreed oapi-codegen version/configuration for the server,
+   types and client outputs.
+5. Keep generated server code in api/ and generated client code in
+   client/.
+6. Implement request validation and handler orchestration in handlers/.
+7. Put business rules in services/.
+8. Put database operations in store/.
+9. Keep DB/response structures in entities/ and inter-module
+   connection DTO/configuration in dto/.
+10. Keep cmd/<module_name>-server/main.go focused on wiring,
+    configuration, dependency initialization and server startup.
+11. Do not manually edit generated files. Regenerate them from the
+    specifications and generator settings.
+
+The YAML snippets above describe the requested generator outputs and
+options. Exact compatibility must be checked against the selected
+oapi-codegen version and the project's chosen Echo/strict-server setup.
+Keep generated models in the packages specified above and avoid
+duplicating model definitions unnecessarily.
+
+DEVELOPMENT RULES
+
+- Apply this same structure consistently to each module.
+- Each module owns its database interactions and schema boundary.
+- Other modules communicate through generated clients or documented
+  service/event contracts, not direct access to another module's DB.
+- dto/ contains connection/client-facing structures; never put
+  plaintext passwords, private keys or tokens in source-controlled
+  configuration.
+- utils/ is for genuinely shared low-level utilities, not a dumping
+  ground for business logic.
+- handlers/ performs transport-level validation and authorization
+  enforcement; services/ owns business rules.
+- Generated code must remain separate from handwritten code.
+- Add formal *_test.go test suites after application code is complete,
+  as agreed. Basic compilation and runtime debugging still occur
+  during implementation.
+
+15. LOCAL DEVELOPMENT AND COMPUTE
+======================================================================
+
+The development laptop has limited memory (approximately 8 GB).
+Therefore: - Develop Go services locally in small groups. - Use
+lightweight containers where possible. - Do not run the entire telecom
+lab locally at once. - Use clearly labelled simulated data during early
+development. - Run heavier 5G Core, RAN, RIC and multi-node Kubernetes
+environments on a suitable Linux cloud server or dedicated machine. -
+Keep application development independent of a particular simulator. -
+Document CPU, RAM, disk and network requirements.
+
+Potential later integration tools include 5G-LENA, OpenAirInterface and
+other compatible environments, subject to system requirements, licensing
+and actual interface support.
+
+Every simulated record must identify its simulated origin and must be
+visually distinguished from live network data.
+
+======================================================================
+16. FIRST END-TO-END ACCEPTANCE WORKFLOW
+======================================================================
+
+The first meaningful E2E milestone is one 5G degradation workflow:
+
+1.  A supported source or simulator provides topology.
+2.  Inventory and topology store the network model.
+3.  A supported source provides KPI telemetry.
+4.  KPI service validates and stores measurements.
+5.  Alarm/health services identify degradation.
+6.  RCA returns a probable cause with evidence.
+7.  AI assesses degradation risk.
+8.  Digital Twin evaluates a candidate scenario where a valid model
+    exists.
+9.  HACR ranks a recovery recommendation.
+10. Policy engine checks constraints.
+11. Engineer approves or rejects.
+12. Action Orchestrator sends approved action through correct
+    controller.
+13. Execution result is collected.
+14. Verification checks fresh KPI and state.
+15. Incident status is updated.
+16. Audit preserves the decision and action history.
+
+Possible outcomes: Recovered; Partially recovered; Not recovered;
+Execution failed; Verification inconclusive; Rejected by policy;
+Approval rejected/expired.
+
+A simulated run proves the workflow against the simulated environment.
+It does not prove production network interoperability. Real integration
+claims require validation against the actual network implementation.
+
+======================================================================
+17. RISKS AND MITIGATIONS
+======================================================================
+
+Scope becomes too large: Complete one vertical 5G use case before
+expanding every domain.
+
+Too many microservices: Use bounded contexts and split only when
+deployment, scaling, security or ownership requires it.
+
+No real topology source: Begin with labelled simulation and design
+adapters for OSS, SMO and vendor sources.
+
+Vendor differences: Use capability-aware adapters, version tracking and
+canonical models.
+
+Unsupported AI explanations: Require evidence, provenance, confidence,
+uncertainty and human review.
+
+Unsafe automation: Use read-only mode first, policy checks, approval,
+preconditions, least privilege, audit and post-action verification.
+
+Inaccurate Digital Twin: Track model fidelity, data freshness,
+assumptions and validation limits.
+
+Limited hardware: Develop services locally and use cloud for heavy
+telecom environments.
+
+Overstated standards compliance: Claim only interfaces and behaviours
+actually implemented and validated.
+
+Credential exposure: Use secret references, encryption, mTLS, least
+privilege and no secrets in source control.
+
+======================================================================
+18. REPOSITORY AND DOCUMENTATION
+======================================================================
+
+Initial repository: ORBITAL-NEXUS
+
+Suggested GitHub settings: - Private during early development. - README
+enabled. - Go .gitignore. - No licence until distribution terms are
+chosen. - SHA-256 object format if offered and supported. - Protect main
+branch. - Use feature branches and reviewed pull requests. - Exclude
+secrets, private keys, local databases and binaries.
+
+Documentation set: - README - PRODUCT_VISION - MASTER_PLAN -
+ARCHITECTURE_OVERVIEW - SERVICE_CATALOGUE - API_STANDARDS -
+EVENT_CATALOGUE - DATA_MODEL - SECURITY_ARCHITECTURE -
+INTEGRATION_GUIDE - DEPLOYMENT_GUIDE - DEVELOPMENT_GUIDE -
+ARCHITECTURE_DECISIONS - ROADMAP - OPERATIONS_RUNBOOK
+
+Finalize the repository folder structure only after the owner supplies
+the original Go module structure.
+
+======================================================================
+19. SUCCESS CRITERIA
+======================================================================
+
+The first meaningful product milestone is reached when: - A network
+source can be registered securely. - Topology can be ingested and
+queried. - KPI telemetry can be ingested and inspected. - Health and
+alarms can be correlated. - RCA returns evidence-based probable
+causes. - AI explains trends and uncertainty. - Recovery options can be
+evaluated and ranked. - Approval is enforced server-side. - An
+authorized action can be sent through a supported controller. - Outcome
+can be verified using fresh network information. - The workflow is
+auditable. - The UI explains the operational flow.
+
+Measure, rather than assume: - Interface coverage - Data freshness and
+quality - Topology completeness - RCA precision and evidence quality -
+Prediction accuracy and calibration - Recommendation usefulness -
+Recovery success rate - False alarm rate - Mean time to detect, diagnose
+and recover - Platform availability - Security and performance results
+
+Do not publish numerical performance claims until measured under
+documented conditions.
+
+======================================================================
+20. IMMEDIATE NEXT STEPS
+======================================================================
+
+1.  Create the ORBITAL-NEXUS GitHub repository.
+2.  Add the project description and initial README.
+3.  Share the original Go module directory structure.
+4.  Review and finalize architecture against that structure.
+5.  Confirm the first 5G/O-RAN vertical use case.
+6.  Finalize initial service boundaries.
+7.  Define OpenAPI 3.0 and event conventions.
+8.  Build the common Go service foundation.
+9.  Implement Connection Manager.
+10. Implement Inventory and Topology.
+11. Implement Telemetry and KPI.
+12. Continue through the roadmap in dependency order.
+
+Do not implement every ecosystem project simultaneously. Start with
+ORBITAL-NEXUS and a narrow, complete workflow. Integrate external
+SMO/RIC/network implementations as interfaces become available. Develop
+separate ORBITAL-SMO or RIC products when scope and resources are
+clearly defined.
+
+======================================================================
+21. GLOSSARY
+======================================================================
+
+A1: O-RAN interface between supported Non-RT RIC and Near-RT RIC
+functions. AMF: Access and Mobility Management Function. AUSF:
+Authentication Server Function in 5G Core. CNF: Cloud-native Network
+Function. CU/DU/RU: Centralized, Distributed and Radio Units. E2: O-RAN
+interface between Near-RT RIC and supported E2 nodes. EPC: Evolved
+Packet Core used in LTE. gNB: 5G New Radio base station. HACR:
+Horizon-Aware Cross-Domain Recovery. IMS: IP Multimedia Subsystem. KPI:
+Key Performance Indicator. mTLS: Mutual Transport Layer Security.
+Near-RT RIC: Near-real-time RAN Intelligent Controller. Non-RT RIC:
+Non-real-time RAN Intelligent Controller. NR: New Radio, the radio
+access technology for 5G. NTN: Non-Terrestrial Networks. O1: O-RAN
+management interface for supported management functions. O-RAN: Open
+Radio Access Network architecture and interfaces. OSS: Operations
+Support System. PCF: Policy Control Function. RAN: Radio Access Network.
+RCA: Root Cause Analysis. rApp: Application for supported Non-RT RIC
+functions. SMO: Service Management and Orchestration. UPF: User Plane
+Function. xApp: Application for supported Near-RT RIC functions.
+
+======================================================================
+END OF MASTER PLAN
+======================================================================
+
+Document note: This is a living plan. Standards versions, vendor
+capabilities, tool versions and implementation details must be verified
+and updated as development progresses. The owner’s original Go directory
+structure is pending and must be incorporated before finalizing code
+templates.
+
+
+⋮⋮
+⋮⋮

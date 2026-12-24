@@ -1,0 +1,20 @@
+openapi: 3.0.3
+info:
+  title: ORBITAL-NEXUS Operations Client API
+  version: 1.0.0
+paths:
+  /api/v1/approvals:
+    get:
+      operationId: listApprovals
+      responses:
+        "200":
+          description: Approvals list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: { type: string }
+                    status: { type: string }

@@ -1,0 +1,144 @@
+services:
+  platform-core:
+    build:
+      context: ../services/platform-core
+      dockerfile: build/Dockerfile
+    environment:
+      PLATFORM_CORE_ADDR: ":8081"
+      STORE_MODE: "${STORE_MODE:-embedded}"
+      DATA_DIR: "/data"
+      DATA_ORIGIN: "${DATA_ORIGIN:-SIMULATED}"
+      JWT_SECRET: "${JWT_SECRET:-dev-only-change-me-orbital-nexus-jwt-secret-key-2026}"
+    volumes:
+      - orbital_data:/data
+    ports:
+      - "8081:8081"
+
+  network-domain:
+    build:
+      context: ../services/network-domain
+      dockerfile: build/Dockerfile
+    environment:
+      NETWORK_DOMAIN_ADDR: ":8082"
+      STORE_MODE: "${STORE_MODE:-embedded}"
+      DATA_DIR: "/data"
+      DATA_ORIGIN: "${DATA_ORIGIN:-SIMULATED}"
+      JWT_SECRET: "${JWT_SECRET:-dev-only-change-me-orbital-nexus-jwt-secret-key-2026}"
+      PLATFORM_CORE_URL: "http://platform-core:8081"
+    volumes:
+      - orbital_data:/data
+    ports:
+      - "8082:8082"
+    depends_on:
+      - platform-core
+
+  intelligence:
+    build:
+      context: ../services/intelligence
+      dockerfile: build/Dockerfile
+    environment:
+      INTELLIGENCE_ADDR: ":8083"
+      STORE_MODE: "${STORE_MODE:-embedded}"
+      DATA_DIR: "/data"
+      DATA_ORIGIN: "${DATA_ORIGIN:-SIMULATED}"
+      JWT_SECRET: "${JWT_SECRET:-dev-only-change-me-orbital-nexus-jwt-secret-key-2026}"
+      NETWORK_DOMAIN_URL: "http://network-domain:8082"
+      PLATFORM_CORE_URL: "http://platform-core:8081"
+      AI_ENGINE_URL: "http://ai-engine:8090"
+    volumes:
+      - orbital_data:/data
+    ports:
+      - "8083:8083"
+    depends_on:
+      - network-domain
+      - ai-engine
+
+  operations:
+    build:
+      context: ../services/operations
+      dockerfile: build/Dockerfile
+    environment:
+      OPERATIONS_ADDR: ":8084"
+      STORE_MODE: "${STORE_MODE:-embedded}"
+      DATA_DIR: "/data"
+      DATA_ORIGIN: "${DATA_ORIGIN:-SIMULATED}"
+      JWT_SECRET: "${JWT_SECRET:-dev-only-change-me-orbital-nexus-jwt-secret-key-2026}"
+      PLATFORM_CORE_URL: "http://platform-core:8081"
+      NETWORK_DOMAIN_URL: "http://network-domain:8082"
+      INTELLIGENCE_URL: "http://intelligence:8083"
+    volumes:
+      - orbital_data:/data
+    ports:
+      - "8084:8084"
+    depends_on:
+      - platform-core
+      - network-domain
+      - intelligence
+
+  gateway:
+    build:
+      context: ../services/gateway
+      dockerfile: build/Dockerfile
+    environment:
+      GATEWAY_ADDR: ":8080"
+      DATA_ORIGIN: "${DATA_ORIGIN:-SIMULATED}"
+      PLATFORM_CORE_URL: "http://platform-core:8081"
+      NETWORK_DOMAIN_URL: "http://network-domain:8082"
+      INTELLIGENCE_URL: "http://intelligence:8083"
+      OPERATIONS_URL: "http://operations:8084"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - platform-core
+      - network-domain
+      - intelligence
+      - operations
+
+  ai-engine:
+    build:
+      context: ../ai-engine
+      dockerfile: Dockerfile
+    environment:
+      AI_ENGINE_PORT: "8090"
+      DATA_ORIGIN: "${DATA_ORIGIN:-SIMULATED}"
+    ports:
+      - "8090:8090"
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB:-orbital_nexus}"
+      POSTGRES_USER: "${POSTGRES_USER:-orbital}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-change-me-in-env}"
+    volumes:
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  influxdb:
+    image: influxdb:2.7-alpine
+    profiles: ["full"]
+    ports:
+      - "8086:8086"
+
+  kafka:
+    image: bitnami/kafka:3.8
+    profiles: ["full"]
+    environment:
+      KAFKA_CFG_NODE_ID: "1"
+      KAFKA_CFG_PROCESS_ROLES: "controller,broker"
+      KAFKA_CFG_LISTENERS: "PLAINTEXT://:9092,CONTROLLER://:9093"
+      KAFKA_CFG_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+      KAFKA_CFG_CONTROLLER_QUORUM_VOTERS: "1@kafka:9093"
+    ports:
+      - "9092:9092"
+
+volumes:
+  orbital_data:
+  pg_data:

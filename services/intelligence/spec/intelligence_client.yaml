@@ -1,0 +1,28 @@
+openapi: 3.0.3
+info:
+  title: ORBITAL-NEXUS Intelligence Client API
+  version: 1.0.0
+paths:
+  /api/v1/policies/evaluate:
+    post:
+      operationId: evaluatePolicy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                element_id: { type: string }
+                action_type: { type: string }
+                controller_id: { type: string }
+      responses:
+        "200":
+          description: Policy result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  allowed: { type: boolean }
+                  require_approval: { type: boolean }

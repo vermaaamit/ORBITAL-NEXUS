@@ -1,0 +1,5 @@
+package: client
+output: client/operations-client.gen.go
+generate:
+  client: true
+  models: true

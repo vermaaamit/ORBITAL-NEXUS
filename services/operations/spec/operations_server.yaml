@@ -1,0 +1,307 @@
+openapi: 3.0.3
+info:
+  title: ORBITAL-NEXUS Operations API
+  version: 1.0.0
+paths:
+  /healthz:
+    get:
+      operationId: getHealth
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /readyz:
+    get:
+      operationId: getReadiness
+      responses:
+        "200":
+          description: Ready
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /api/v1/controllers:
+    get:
+      operationId: listControllers
+      responses:
+        "200":
+          description: Registered controller adapters
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ControllerInfo"
+  /api/v1/approvals:
+    get:
+      operationId: listApprovals
+      responses:
+        "200":
+          description: Approval records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ApprovalRecord"
+    post:
+      operationId: createApproval
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateApprovalRequest"
+      responses:
+        "201":
+          description: Approval request created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApprovalRecord"
+  /api/v1/approvals/{id}/decision:
+    post:
+      operationId: decideApproval
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DecisionRequest"
+      responses:
+        "200":
+          description: Updated approval
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApprovalRecord"
+  /api/v1/actions:
+    get:
+      operationId: listActions
+      responses:
+        "200":
+          description: Action executions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActionRecord"
+  /api/v1/actions/{id}/execute:
+    post:
+      operationId: executeAction
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExecuteRequest"
+      responses:
+        "200":
+          description: Execution outcome
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActionRecord"
+  /api/v1/actions/{id}/verify:
+    post:
+      operationId: verifyAction
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Post-action verification result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerificationRecord"
+  /api/v1/actions/{id}/rollback:
+    post:
+      operationId: rollbackAction
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Rollback outcome
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActionRecord"
+  /api/v1/verifications:
+    get:
+      operationId: listVerifications
+      responses:
+        "200":
+          description: Verification records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/VerificationRecord"
+  /api/v1/copilot/query:
+    post:
+      operationId: queryCopilot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CopilotRequest"
+      responses:
+        "200":
+          description: Governed evidence-based Copilot response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CopilotResponse"
+  /api/v1/reports/summary:
+    get:
+      operationId: getSummaryReport
+      responses:
+        "200":
+          description: Operational summary report
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status, service, version, store_mode, data_origin]
+      properties:
+        status: { type: string }
+        service: { type: string }
+        version: { type: string }
+        store_mode: { type: string }
+        data_origin: { type: string }
+        timestamp: { type: string }
+    ControllerInfo:
+      type: object
+      required: [id, interface_type, version, supported_modes, data_origin]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        interface_type: { type: string }
+        version: { type: string }
+        supported_modes:
+          type: array
+          items: { type: string }
+        data_origin: { type: string }
+    CreateApprovalRequest:
+      type: object
+      required: [element_id, action_type, controller_id]
+      properties:
+        element_id: { type: string }
+        incident_id: { type: string }
+        action_type: { type: string }
+        controller_id: { type: string }
+        prb_delta_pct: { type: number, format: double }
+        rationale: { type: string }
+        ttl_minutes: { type: integer }
+    DecisionRequest:
+      type: object
+      required: [decision]
+      properties:
+        decision: { type: string }
+        comment: { type: string }
+    ApprovalRecord:
+      type: object
+      required: [id, element_id, action_type, controller_id, status, requested_by, policy_allowed, expires_at, data_origin, created_at]
+      properties:
+        id: { type: string }
+        element_id: { type: string }
+        incident_id: { type: string }
+        action_type: { type: string }
+        controller_id: { type: string }
+        prb_delta_pct: { type: number, format: double }
+        rationale: { type: string }
+        status: { type: string }
+        requested_by: { type: string }
+        decided_by: { type: string }
+        decision_comment: { type: string }
+        policy_allowed: { type: boolean }
+        policy_reason: { type: string }
+        action_id: { type: string }
+        expires_at: { type: string }
+        data_origin: { type: string }
+        created_at: { type: string }
+        updated_at: { type: string }
+    ExecuteRequest:
+      type: object
+      required: [dry_run]
+      properties:
+        dry_run: { type: boolean }
+        idempotency_key: { type: string }
+    ActionRecord:
+      type: object
+      required: [id, approval_id, element_id, action_type, controller_id, status, dry_run, data_origin, created_at]
+      properties:
+        id: { type: string }
+        approval_id: { type: string }
+        incident_id: { type: string }
+        element_id: { type: string }
+        action_type: { type: string }
+        controller_id: { type: string }
+        status: { type: string }
+        dry_run: { type: boolean }
+        idempotency_key: { type: string }
+        controller_response: { type: string }
+        verification_outcome: { type: string }
+        data_origin: { type: string }
+        created_at: { type: string }
+        updated_at: { type: string }
+    VerificationRecord:
+      type: object
+      required: [id, action_id, element_id, outcome, post_kpis, notes, data_origin, verified_at]
+      properties:
+        id: { type: string }
+        action_id: { type: string }
+        element_id: { type: string }
+        outcome: { type: string }
+        post_kpis:
+          type: object
+          additionalProperties: { type: number, format: double }
+        notes: { type: string }
+        data_origin: { type: string }
+        verified_at: { type: string }
+    CopilotRequest:
+      type: object
+      required: [prompt]
+      properties:
+        prompt: { type: string }
+    CopilotResponse:
+      type: object
+      required: [answer, evidence, safety_notice, data_origin, answered_at]
+      properties:
+        answer: { type: string }
+        evidence:
+          type: array
+          items: { type: string }
+        recommended_next_steps:
+          type: array
+          items: { type: string }
+        safety_notice: { type: string }
+        data_origin: { type: string }
+        answered_at: { type: string }

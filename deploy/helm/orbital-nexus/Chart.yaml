@@ -1,0 +1,6 @@
+apiVersion: v2
+name: orbital-nexus
+description: ORBITAL-NEXUS Telecom Network Intelligence & Operations Platform
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

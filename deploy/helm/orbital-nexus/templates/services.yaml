@@ -1,0 +1,46 @@
+{{- range $name, $cfg := .Values.services }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orbital-{{ $name }}
+spec:
+  replicas: {{ $.Values.replicas }}
+  selector:
+    matchLabels:
+      app: orbital-{{ $name }}
+  template:
+    metadata:
+      labels:
+        app: orbital-{{ $name }}
+    spec:
+      containers:
+        - name: {{ $name }}
+          image: "{{ $.Values.imageRegistry }}/{{ $name }}:{{ $.Values.imageTag }}"
+          ports:
+            - containerPort: {{ $cfg.port }}
+          env:
+            - name: DATA_ORIGIN
+              value: {{ $.Values.dataOrigin | quote }}
+            - name: STORE_MODE
+              value: {{ $.Values.storeMode | quote }}
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: {{ $cfg.port }}
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: {{ $cfg.port }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+spec:
+  selector:
+    app: orbital-{{ $name }}
+  ports:
+    - port: {{ $cfg.port }}
+      targetPort: {{ $cfg.port }}
+---
+{{- end }}

@@ -1,0 +1,6 @@
+package: api
+output: api/operations-server.gen.go
+generate:
+  echo-server: true
+  strict-server: true
+  embedded-spec: true

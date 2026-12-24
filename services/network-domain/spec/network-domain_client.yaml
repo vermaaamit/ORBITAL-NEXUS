@@ -1,0 +1,58 @@
+openapi: 3.0.3
+info:
+  title: ORBITAL-NEXUS Network Domain Client API
+  version: 1.0.0
+paths:
+  /api/v1/topology:
+    get:
+      operationId: getTopology
+      responses:
+        "200":
+          description: Topology snapshot
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  version: { type: integer }
+                  conflict_count: { type: integer }
+  /api/v1/kpis:
+    get:
+      operationId: listKPIs
+      parameters:
+        - name: element_id
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: KPI list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    element_id: { type: string }
+                    metric_name: { type: string }
+                    value: { type: number, format: double }
+  /api/v1/telemetry/simulate-recovery:
+    post:
+      operationId: simulateRecovery
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                element_id: { type: string }
+      responses:
+        "200":
+          description: Recovery telemetry injected
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accepted_count: { type: integer }

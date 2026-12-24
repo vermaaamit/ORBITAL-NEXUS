@@ -1,0 +1,111 @@
+openapi: 3.0.3
+info:
+  title: ORBITAL-NEXUS Platform Core Internal Client API
+  version: 1.0.0
+  description: Client contract consumed by sibling ORBITAL-NEXUS modules.
+paths:
+  /api/v1/audit:
+    post:
+      operationId: recordAudit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAuditRequest"
+      responses:
+        "201":
+          description: Audit entry persisted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuditRecord"
+  /api/v1/notifications:
+    post:
+      operationId: createNotification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateNotificationRequest"
+      responses:
+        "201":
+          description: Notification persisted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationRecord"
+  /api/v1/connections:
+    get:
+      operationId: listConnections
+      responses:
+        "200":
+          description: Registered connections
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ConnectionSummary"
+components:
+  schemas:
+    CreateAuditRequest:
+      type: object
+      required: [actor, action, resource_type, resource_id, outcome]
+      properties:
+        actor: { type: string }
+        roles:
+          type: array
+          items: { type: string }
+        action: { type: string }
+        resource_type: { type: string }
+        resource_id: { type: string }
+        outcome: { type: string }
+        details: { type: string }
+        source_service: { type: string }
+        data_origin: { type: string }
+    AuditRecord:
+      type: object
+      required: [id, actor, action, resource_type, resource_id, outcome, correlation_id, timestamp, data_origin]
+      properties:
+        id: { type: string }
+        actor: { type: string }
+        action: { type: string }
+        resource_type: { type: string }
+        resource_id: { type: string }
+        outcome: { type: string }
+        correlation_id: { type: string }
+        timestamp: { type: string }
+        data_origin: { type: string }
+    CreateNotificationRequest:
+      type: object
+      required: [severity, title, message]
+      properties:
+        severity: { type: string }
+        title: { type: string }
+        message: { type: string }
+        resource_id: { type: string }
+    NotificationRecord:
+      type: object
+      required: [id, severity, title, message, created_at]
+      properties:
+        id: { type: string }
+        severity: { type: string }
+        title: { type: string }
+        message: { type: string }
+        created_at: { type: string }
+    ConnectionSummary:
+      type: object
+      required: [id, name, domain_type, protocol, status, data_origin]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        domain_type: { type: string }
+        protocol: { type: string }
+        status: { type: string }
+        version: { type: string }
+        capabilities:
+          type: array
+          items: { type: string }
+        data_origin: { type: string }

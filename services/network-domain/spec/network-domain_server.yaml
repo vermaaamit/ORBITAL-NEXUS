@@ -1,0 +1,364 @@
+openapi: 3.0.3
+info:
+  title: ORBITAL-NEXUS Network Domain API
+  version: 1.0.0
+paths:
+  /healthz:
+    get:
+      operationId: getHealth
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /readyz:
+    get:
+      operationId: getReadiness
+      responses:
+        "200":
+          description: Ready
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /api/v1/inventory:
+    get:
+      operationId: listInventory
+      parameters:
+        - name: element_type
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Inventory elements
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NetworkElement"
+    post:
+      operationId: createInventoryElement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NetworkElement"
+      responses:
+        "201":
+          description: Created element
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NetworkElement"
+  /api/v1/topology:
+    get:
+      operationId: getTopology
+      responses:
+        "200":
+          description: Versioned topology snapshot
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TopologySnapshot"
+  /api/v1/topology/edges:
+    post:
+      operationId: addTopologyEdge
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TopologyEdge"
+      responses:
+        "201":
+          description: Edge persisted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TopologyEdge"
+  /api/v1/telemetry/ingest:
+    post:
+      operationId: ingestTelemetry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TelemetryBatch"
+      responses:
+        "202":
+          description: Batch accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TelemetryIngestResult"
+  /api/v1/telemetry/simulate-degradation:
+    post:
+      operationId: simulateDegradation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SimulateRequest"
+      responses:
+        "200":
+          description: Degradation injected
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TelemetryIngestResult"
+  /api/v1/telemetry/simulate-recovery:
+    post:
+      operationId: simulateRecovery
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SimulateRequest"
+      responses:
+        "200":
+          description: Recovery telemetry injected
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TelemetryIngestResult"
+  /api/v1/kpis:
+    get:
+      operationId: listKPIs
+      parameters:
+        - name: element_id
+          in: query
+          schema: { type: string }
+        - name: metric_name
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Normalized KPI samples
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/KPISample"
+  /api/v1/alarms:
+    get:
+      operationId: listAlarms
+      responses:
+        "200":
+          description: Normalized alarms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AlarmRecord"
+  /api/v1/incidents:
+    get:
+      operationId: listIncidents
+      responses:
+        "200":
+          description: Incidents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/IncidentRecord"
+  /api/v1/incidents/{id}:
+    patch:
+      operationId: updateIncidentStatus
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateIncidentRequest"
+      responses:
+        "200":
+          description: Updated incident
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IncidentRecord"
+  /api/v1/health-sla:
+    get:
+      operationId: getHealthSLA
+      parameters:
+        - name: element_id
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Health and SLA indicators
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HealthSnapshot"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status, service, version, store_mode, data_origin]
+      properties:
+        status: { type: string }
+        service: { type: string }
+        version: { type: string }
+        store_mode: { type: string }
+        data_origin: { type: string }
+        timestamp: { type: string }
+    NetworkElement:
+      type: object
+      required: [id, name, element_type, domain, status, data_origin]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        element_type: { type: string }
+        domain: { type: string }
+        vendor: { type: string }
+        model: { type: string }
+        sw_version: { type: string }
+        site_id: { type: string }
+        status: { type: string }
+        source_id: { type: string }
+        data_origin: { type: string }
+        updated_at: { type: string }
+    TopologyEdge:
+      type: object
+      required: [id, source_id, target_id, relationship, provenance, confidence, data_origin]
+      properties:
+        id: { type: string }
+        source_id: { type: string }
+        target_id: { type: string }
+        relationship: { type: string }
+        provenance: { type: string }
+        confidence: { type: number, format: double }
+        conflict_flag: { type: boolean }
+        version: { type: integer }
+        data_origin: { type: string }
+        updated_at: { type: string }
+    TopologySnapshot:
+      type: object
+      required: [version, nodes, edges, conflict_count, data_origin]
+      properties:
+        version: { type: integer }
+        nodes:
+          type: array
+          items: { $ref: "#/components/schemas/NetworkElement" }
+        edges:
+          type: array
+          items: { $ref: "#/components/schemas/TopologyEdge" }
+        conflict_count: { type: integer }
+        data_origin: { type: string }
+        updated_at: { type: string }
+    KPISample:
+      type: object
+      required: [id, element_id, metric_name, value, unit, quality, timestamp, data_origin]
+      properties:
+        id: { type: string }
+        element_id: { type: string }
+        metric_name: { type: string }
+        value: { type: number, format: double }
+        unit: { type: string }
+        quality: { type: string }
+        source_id: { type: string }
+        timestamp: { type: string }
+        data_origin: { type: string }
+    TelemetryBatch:
+      type: object
+      required: [source_id, samples]
+      properties:
+        source_id: { type: string }
+        data_origin: { type: string }
+        samples:
+          type: array
+          items: { $ref: "#/components/schemas/KPISampleInput" }
+    KPISampleInput:
+      type: object
+      required: [element_id, metric_name, value, unit]
+      properties:
+        element_id: { type: string }
+        metric_name: { type: string }
+        value: { type: number, format: double }
+        unit: { type: string }
+        timestamp: { type: string }
+    SimulateRequest:
+      type: object
+      required: [element_id]
+      properties:
+        element_id: { type: string }
+    TelemetryIngestResult:
+      type: object
+      required: [accepted_count, alarms_triggered, incident_ids, data_origin]
+      properties:
+        accepted_count: { type: integer }
+        alarms_triggered: { type: integer }
+        incident_ids:
+          type: array
+          items: { type: string }
+        data_origin: { type: string }
+    AlarmRecord:
+      type: object
+      required: [id, element_id, severity, code, summary, status, occurrence_count, data_origin, first_seen_at, last_seen_at]
+      properties:
+        id: { type: string }
+        element_id: { type: string }
+        severity: { type: string }
+        code: { type: string }
+        summary: { type: string }
+        status: { type: string }
+        occurrence_count: { type: integer }
+        correlated_incident_id: { type: string }
+        data_origin: { type: string }
+        first_seen_at: { type: string }
+        last_seen_at: { type: string }
+    IncidentRecord:
+      type: object
+      required: [id, element_id, severity, status, summary, evidence, data_origin, created_at, updated_at]
+      properties:
+        id: { type: string }
+        element_id: { type: string }
+        severity: { type: string }
+        status: { type: string }
+        summary: { type: string }
+        evidence:
+          type: array
+          items: { type: string }
+        alarm_ids:
+          type: array
+          items: { type: string }
+        data_origin: { type: string }
+        created_at: { type: string }
+        updated_at: { type: string }
+    UpdateIncidentRequest:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string }
+        note: { type: string }
+    HealthSnapshot:
+      type: object
+      required: [element_id, health_score, sla_status, active_alarms, data_origin, evaluated_at]
+      properties:
+        element_id: { type: string }
+        health_score: { type: number, format: double }
+        sla_status: { type: string }
+        active_alarms: { type: integer }
+        key_indicators:
+          type: object
+          additionalProperties: { type: number, format: double }
+        data_origin: { type: string }
+        evaluated_at: { type: string }

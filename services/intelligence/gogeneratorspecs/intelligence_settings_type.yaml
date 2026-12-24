@@ -1,0 +1,4 @@
+package: api
+output: api/intelligence-types.gen.go
+generate:
+  models: true

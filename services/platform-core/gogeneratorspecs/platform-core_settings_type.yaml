@@ -1,0 +1,4 @@
+package: api
+output: api/platform-core-types.gen.go
+generate:
+  models: true

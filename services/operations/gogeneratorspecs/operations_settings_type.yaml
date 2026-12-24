@@ -1,0 +1,4 @@
+package: api
+output: api/operations-types.gen.go
+generate:
+  models: true

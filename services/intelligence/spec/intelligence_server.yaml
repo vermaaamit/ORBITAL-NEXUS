@@ -1,0 +1,410 @@
+openapi: 3.0.3
+info:
+  title: ORBITAL-NEXUS Intelligence API
+  version: 1.0.0
+paths:
+  /healthz:
+    get:
+      operationId: getHealth
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /readyz:
+    get:
+      operationId: getReadiness
+      responses:
+        "200":
+          description: Ready
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /api/v1/features:
+    get:
+      operationId: listFeatures
+      responses:
+        "200":
+          description: Computed feature snapshots
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { type: object, additionalProperties: true }
+  /api/v1/anomalies/detect:
+    post:
+      operationId: detectAnomalies
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ElementRequest"
+      responses:
+        "200":
+          description: Anomaly & risk detection report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnomalyReport"
+  /api/v1/predictions/forecast:
+    post:
+      operationId: forecastDegradation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ElementRequest"
+      responses:
+        "200":
+          description: Forecast & risk horizon
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForecastReport"
+  /api/v1/models:
+    get:
+      operationId: listModels
+      responses:
+        "200":
+          description: Model governance registry
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ModelRecord"
+  /api/v1/rca/analyze:
+    post:
+      operationId: analyzeRCA
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ElementRequest"
+      responses:
+        "200":
+          description: Evidence-based RCA report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RCAReport"
+  /api/v1/rca:
+    get:
+      operationId: listRCAReports
+      responses:
+        "200":
+          description: Stored RCA reports
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RCAReport"
+  /api/v1/knowledge-graph:
+    get:
+      operationId: getKnowledgeGraph
+      responses:
+        "200":
+          description: Cross-domain Knowledge Graph projection
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+  /api/v1/digital-twin/evaluate:
+    post:
+      operationId: evaluateTwinScenario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TwinEvaluateRequest"
+      responses:
+        "200":
+          description: Digital Twin scenario evaluation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TwinScenarioResult"
+  /api/v1/hacr/recommend:
+    post:
+      operationId: recommendHACR
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ElementRequest"
+      responses:
+        "200":
+          description: Ranked recovery recommendations
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HACRReport"
+  /api/v1/policies:
+    get:
+      operationId: listPolicies
+      responses:
+        "200":
+          description: Operator policies
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PolicyRule"
+    post:
+      operationId: createPolicy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PolicyRule"
+      responses:
+        "201":
+          description: Policy created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PolicyRule"
+  /api/v1/policies/evaluate:
+    post:
+      operationId: evaluatePolicy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PolicyEvalRequest"
+      responses:
+        "200":
+          description: Policy decision and conflicts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PolicyEvalResult"
+  /api/v1/intents:
+    get:
+      operationId: listIntents
+      responses:
+        "200":
+          description: Operator intents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/IntentRecord"
+    post:
+      operationId: createIntent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IntentRecord"
+      responses:
+        "201":
+          description: Intent registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IntentRecord"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status, service, version, store_mode, data_origin]
+      properties:
+        status: { type: string }
+        service: { type: string }
+        version: { type: string }
+        store_mode: { type: string }
+        data_origin: { type: string }
+        timestamp: { type: string }
+    ElementRequest:
+      type: object
+      required: [element_id]
+      properties:
+        element_id: { type: string }
+    AnomalyReport:
+      type: object
+      required: [id, element_id, anomaly_detected, anomaly_score, model_version, data_origin, evaluated_at]
+      properties:
+        id: { type: string }
+        element_id: { type: string }
+        anomaly_detected: { type: boolean }
+        anomaly_score: { type: number, format: double }
+        degradation_risk: { type: string }
+        findings:
+          type: array
+          items: { type: string }
+        model_version: { type: string }
+        input_window: { type: string }
+        data_origin: { type: string }
+        evaluated_at: { type: string }
+    ForecastReport:
+      type: object
+      required: [element_id, horizon_minutes, predicted_prb_pct, risk_level, confidence, model_version, data_origin]
+      properties:
+        element_id: { type: string }
+        horizon_minutes: { type: integer }
+        predicted_prb_pct: { type: number, format: double }
+        predicted_dl_mbps: { type: number, format: double }
+        risk_level: { type: string }
+        confidence: { type: number, format: double }
+        model_version: { type: string }
+        engine_source: { type: string }
+        data_origin: { type: string }
+        evaluated_at: { type: string }
+    ModelRecord:
+      type: object
+      required: [id, name, version, domain, status, drift_status, data_origin]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        version: { type: string }
+        domain: { type: string }
+        status: { type: string }
+        drift_status: { type: string }
+        notes: { type: string }
+        data_origin: { type: string }
+    RCACause:
+      type: object
+      required: [rank, cause, classification, confidence, supporting_evidence]
+      properties:
+        rank: { type: integer }
+        cause: { type: string }
+        classification: { type: string }
+        confidence: { type: number, format: double }
+        supporting_evidence:
+          type: array
+          items: { type: string }
+        contradictory_evidence:
+          type: array
+          items: { type: string }
+    RCAReport:
+      type: object
+      required: [id, element_id, status, probable_causes, missing_information, affected_services, model_version, data_origin, evaluated_at]
+      properties:
+        id: { type: string }
+        element_id: { type: string }
+        status: { type: string }
+        probable_causes:
+          type: array
+          items: { $ref: "#/components/schemas/RCACause" }
+        missing_information:
+          type: array
+          items: { type: string }
+        affected_services:
+          type: array
+          items: { type: string }
+        model_version: { type: string }
+        data_origin: { type: string }
+        evaluated_at: { type: string }
+    TwinEvaluateRequest:
+      type: object
+      required: [element_id, scenario_type]
+      properties:
+        element_id: { type: string }
+        scenario_type: { type: string }
+    TwinScenarioResult:
+      type: object
+      required: [id, element_id, scenario_type, topology_version, expected_prb_pct, expected_dl_mbps, expected_sinr_db, fidelity_score, assumptions, limitations, data_origin]
+      properties:
+        id: { type: string }
+        element_id: { type: string }
+        scenario_type: { type: string }
+        topology_version: { type: integer }
+        expected_prb_pct: { type: number, format: double }
+        expected_dl_mbps: { type: number, format: double }
+        expected_sinr_db: { type: number, format: double }
+        risk_score: { type: number, format: double }
+        fidelity_score: { type: number, format: double }
+        assumptions:
+          type: array
+          items: { type: string }
+        limitations:
+          type: array
+          items: { type: string }
+        data_origin: { type: string }
+        evaluated_at: { type: string }
+    HACRCandidate:
+      type: object
+      required: [rank, action_type, controller_id, score, risk_level, expected_benefit, horizon_minutes, explanation]
+      properties:
+        rank: { type: integer }
+        action_type: { type: string }
+        controller_id: { type: string }
+        score: { type: number, format: double }
+        risk_level: { type: string }
+        expected_benefit: { type: string }
+        horizon_minutes: { type: integer }
+        prb_delta_pct: { type: number, format: double }
+        feasible: { type: boolean }
+        explanation: { type: string }
+    HACRReport:
+      type: object
+      required: [id, element_id, candidates, data_origin, evaluated_at]
+      properties:
+        id: { type: string }
+        element_id: { type: string }
+        candidates:
+          type: array
+          items: { $ref: "#/components/schemas/HACRCandidate" }
+        data_origin: { type: string }
+        evaluated_at: { type: string }
+    PolicyRule:
+      type: object
+      required: [id, name, effect, max_prb_delta_pct, require_approval, enabled]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        effect: { type: string }
+        domain: { type: string }
+        max_prb_delta_pct: { type: number, format: double }
+        require_approval: { type: boolean }
+        enabled: { type: boolean }
+        description: { type: string }
+    PolicyEvalRequest:
+      type: object
+      required: [element_id, action_type, controller_id]
+      properties:
+        element_id: { type: string }
+        action_type: { type: string }
+        controller_id: { type: string }
+        prb_delta_pct: { type: number, format: double }
+    PolicyEvalResult:
+      type: object
+      required: [allowed, require_approval, matched_policies, conflicts, reason]
+      properties:
+        allowed: { type: boolean }
+        require_approval: { type: boolean }
+        matched_policies:
+          type: array
+          items: { type: string }
+        conflicts:
+          type: array
+          items: { type: string }
+        reason: { type: string }
+    IntentRecord:
+      type: object
+      required: [id, name, target_element_id, objective, status]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        target_element_id: { type: string }
+        objective: { type: string }
+        threshold_metric: { type: string }
+        threshold_value: { type: number, format: double }
+        status: { type: string }
+        created_at: { type: string }

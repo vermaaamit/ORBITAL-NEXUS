@@ -1,0 +1,17 @@
+openapi: 3.0.3
+info:
+  title: ORBITAL-NEXUS API Gateway Client API
+  version: 1.0.0
+paths:
+  /healthz:
+    get:
+      operationId: getHealth
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string }

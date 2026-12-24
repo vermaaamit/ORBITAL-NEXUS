@@ -1,0 +1,16 @@
+imageRegistry: ghcr.io/orbital-nexus
+imageTag: "1.0.0"
+dataOrigin: SIMULATED
+storeMode: embedded
+replicas: 1
+services:
+  gateway:
+    port: 8080
+  platform-core:
+    port: 8081
+  network-domain:
+    port: 8082
+  intelligence:
+    port: 8083
+  operations:
+    port: 8084

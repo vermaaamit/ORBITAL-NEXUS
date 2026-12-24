@@ -1,0 +1,40 @@
+openapi: 3.0.3
+info:
+  title: ORBITAL-NEXUS API Gateway
+  version: 1.0.0
+paths:
+  /healthz:
+    get:
+      operationId: getHealth
+      responses:
+        "200":
+          description: Aggregate gateway and downstream status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GatewayHealth"
+  /readyz:
+    get:
+      operationId: getReadiness
+      responses:
+        "200":
+          description: Gateway readiness
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GatewayHealth"
+components:
+  schemas:
+    GatewayHealth:
+      type: object
+      required: [status, service, version, data_origin, services]
+      properties:
+        status: { type: string }
+        service: { type: string }
+        version: { type: string }
+        data_origin: { type: string }
+        timestamp: { type: string }
+        services:
+          type: object
+          additionalProperties:
+            type: string
